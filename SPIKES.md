@@ -73,6 +73,13 @@ image for an account with no custom avatar.
 | "Tap any earlier thread cell to cut back to it" | Kept, but only on a clean tap: press and release on the same cell. Pressing and then moving does nothing | Add "a clean tap" |
 | Rules list does not say what happens when a player steps on a button out of order | The step is refused, like stepping across a seam | Add it to Core rules |
 | Cross-stitch placement: interior only, never on a button | Also kept apart from each other (not touching, even diagonally), and placed so the two checkerboard colours balance; otherwise no thread can exist | Add both to the cross-stitch constraints |
+
+### From player feedback (Dec 4)
+
+| SPEC.md says | What happened | Change to SPEC.md |
+| --- | --- | --- |
+| Play screen: "a collapsed How to play with two mini drawings" | Players asked for a help menu. One tapped past the cross-stitch intro and then didn't know what to do with the X | A ? button next to the difficulty opens How to play over the board: animated mini boards drawn with the real board code (buttons in order; an X passed across and then down; a turn inside an X refused), plus unpick, Undo and Hint. Nothing new on the play screen except the ? |
+| Cross-stitch intro: "Tap anywhere to dismiss" | A quick tap skipped it before it was read | The intro shows the same right-way and wrong-way boards and closes only on Got it. It still shows once |
 | Difficulty score calibrated against David's times | Score is computed, but its weights are a first guess and no pattern is rejected on it yet | Unchanged. Calibration still needs David's 20 boards per tier |
 
 ### From David's play test on the test page (Nov 13)

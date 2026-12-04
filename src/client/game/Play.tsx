@@ -10,6 +10,7 @@ import type { Stitch } from '../../shared/puzzle/stitching.ts';
 
 import { askHint, markPrefs, prefsFrom, startRun, submitThread } from '../api.ts';
 import { CrossIntro } from './CrossIntro.tsx';
+import { Help } from './Help.tsx';
 import { Board } from './Board.tsx';
 import { Icon, Level } from './Craft.tsx';
 import { Logo } from './Logo.tsx';
@@ -64,13 +65,15 @@ export const Play = ({ today, skew }: Props) => {
     markPrefs({ crossIntroSeen: true });
     setCrossIntro(false);
   };
+  const [helpOpen, setHelpOpen] = useState(false);
+  const closeHelp = useCallback(() => setHelpOpen(false), []);
 
   // Stall nudge: no stitch within 20 s, and button 1 starts to pulse until the first one.
   useEffect(() => {
-    if (thread.length > 1 || result || crossIntro) return;
+    if (thread.length > 1 || result || crossIntro || helpOpen) return;
     const id = window.setTimeout(() => setHint({ cell: firstCell, until: Number.POSITIVE_INFINITY }), 20_000);
     return () => window.clearTimeout(id);
-  }, [thread.length, result, crossIntro, firstCell]);
+  }, [thread.length, result, crossIntro, helpOpen, firstCell]);
   const submitting = useRef(false);
 
   useEffect(() => {
@@ -222,6 +225,9 @@ export const Play = ({ today, skew }: Props) => {
         <div className="meta">
           <span className="number">No. {today.day}</span>
           <Level difficulty={pattern.difficulty} />
+          <button type="button" className="help-open" aria-label="How to play" onClick={() => setHelpOpen(true)}>
+            ?
+          </button>
         </div>
       </header>
 
@@ -271,6 +277,7 @@ export const Play = ({ today, skew }: Props) => {
       </footer>
 
       {crossIntro ? <CrossIntro onClose={closeCrossIntro} /> : null}
+      {helpOpen ? <Help hasCross={pattern.crosses.length > 0} started={startedAt !== null && !result} onClose={closeHelp} /> : null}
     </main>
   );
 };
