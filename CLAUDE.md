@@ -22,12 +22,12 @@ for what to build. `SPIKES.md` records what the platform actually allows.
 5. **No screen is done until David approves a phone screenshot.** A desktop or headless
    render does not count. When a screen is ready, ask David for a real phone screenshot and
    wait for his approval before ticking it off or calling it done.
-6. **Use the Devvit CLI from a cloud session sparingly.** David's account was suspended
-   shortly after an earlier cloud login (see `SPIKES.md`). On Nov 13, with his computer
-   down, David explicitly authorised cloud sessions to run it, knowing the risk. Keep it to
-   `devvit upload`, `devvit install r/DarnItGame`, and short `devvit logs` reads, only
-   when shipping a change he has asked for. No long `devvit playtest` loops, no posting or
-   commenting as him, and never `devvit publish`. Test on the off-Reddit page first.
+6. **Never run the Devvit CLI from a cloud session.** David's account was suspended shortly
+   after an earlier cloud login (see `SPIKES.md`). On Dec 4 he said he does not want to risk
+   another ban "not at all", which withdraws the Nov 13 permission. No `devvit login`,
+   `upload`, `install`, `logs` or `playtest` here. Commit and push the change, then give David
+   the steps to upload from his own computer (`npm run deploy`), and he updates the install
+   himself. Never `devvit publish`. Test on the off-Reddit page first.
 
 ## Commands
 
